@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# File: guessinggame.sh
+
+function guess_files {
+    # Get the true number of files in the current directory
+    local true_count=$(ls -1 | wc -l)
+
+    while true; do
+        echo "How many files are in the current directory?"
+        read user_guess
+
+        if [[ $user_guess -lt $true_count ]]; then
+            echo "Too low! Try again."
+        elif [[ $user_guess -gt $true_count ]]; then
+            echo "Too high! Try again."
+        else
+            echo "Congratulations! You are correct!"
+            break
+        fi
+    done
+}
+
+echo "Welcome to the Guessing Game!"
+guess_files
